@@ -1,13 +1,12 @@
 # nox-prompt (bash) — prompt editorial en dos líneas
-#   ▌usuario  ~/ruta  ⎇ rama  ⬢ 22.23  ✘ 1  ⏱ 12s  21:07
+#   ▌usuario  ~/ruta  ⎇ rama  ✘ 1  ⏱ 12s  21:07
 #   └─➜
-# Cada parte solo aparece cuando aplica: rama dentro de un repo, Node con package.json,
+# Cada parte solo aparece cuando aplica: rama dentro de un repo,
 # código si el comando falla, duración si tardó >= NOX_PROMPT_MIN_SECS.
 # Personalización (definir antes de cargar este archivo o en ~/.bashrc):
 #   NOX_PROMPT_NAME=texto    etiqueta (por defecto: usuario; usuario@equipo en SSH)
 #   NOX_PROMPT_TIME=1        0 para ocultar la hora
 #   NOX_PROMPT_MIN_SECS=3    duración mínima para mostrar ⏱
-#   NOX_PROMPT_NODE=1        0 para ocultar la versión de Node
 # Los colores son ANSI: cada esquema de la terminal los adapta.
 
 # Rama git en bash puro (sin lanzar git.exe, que en Windows cuesta ~0.8 s por llamada).
@@ -38,19 +37,6 @@ __nox_git_branch() {
     fi
 }
 
-# Versión de Node (major.minor) en $__NOX_NODE_VER. Ejecuta `node -v` solo la primera
-# vez y cuando cambia $PATH (p.ej. tras `nvm use`); el resto de veces usa la caché.
-__nox_node_version() {
-    [[ $__NOX_NODE_PATH == "$PATH" ]] && return
-    __NOX_NODE_PATH=$PATH
-    __NOX_NODE_VER=""
-    local v
-    command -v node &>/dev/null || return
-    v=$(node -v 2>/dev/null) || return
-    v=${v#v}
-    __NOX_NODE_VER=${v%.*}
-}
-
 nox_prompt() {
     local EXIT_CODE=$?
     local VERDE="\[\e[1;32m\]" MAGENTA="\[\e[1;35m\]" CIAN="\[\e[1;36m\]" AMARILLO="\[\e[33m\]"
@@ -79,19 +65,13 @@ nox_prompt() {
     __nox_git_branch
     [[ -n $__NOX_BRANCH ]] && GIT_BRANCH="  ${CIAN}⎇ ${__NOX_BRANCH}${RESET}"
 
-    local NODE=""
-    if [[ ${NOX_PROMPT_NODE:-1} != 0 && -f package.json ]]; then
-        __nox_node_version
-        [[ -n $__NOX_NODE_VER ]] && NODE="  ${VERDE}⬢ ${__NOX_NODE_VER}${RESET}"
-    fi
-
     local STATUS_ICON="${VERDE}✔${RESET}"
     [[ $EXIT_CODE -ne 0 ]] && STATUS_ICON="${ROJO}✘ ${EXIT_CODE}${RESET}"
 
     local TIME=""
     [[ "${NOX_PROMPT_TIME:-1}" != "0" ]] && TIME="  ${GRIS}\A${RESET}"
 
-    PS1="\n${ROJO}▌${RESET}${NEGRITA}${NAME}${RESET}  ${MAGENTA}\w${RESET}${GIT_BRANCH}${NODE}  ${STATUS_ICON}${DURATION}${TIME}\n${GRIS}└─${ROJO}➜ ${RESET}"
+    PS1="\n${ROJO}▌${RESET}${NEGRITA}${NAME}${RESET}  ${MAGENTA}\w${RESET}${GIT_BRANCH}  ${STATUS_ICON}${DURATION}${TIME}\n${GRIS}└─${ROJO}➜ ${RESET}"
     return $EXIT_CODE
 }
 

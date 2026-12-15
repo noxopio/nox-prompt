@@ -3,21 +3,20 @@
 Prompt editorial en dos líneas para bash (Git Bash, Linux, WSL) y PowerShell:
 
 ```
-▌usuario  ~/ruta  ⎇ rama  ⬢ 22.23  ✔  21:07
+▌usuario  ~/ruta  ⎇ rama  ✔  21:07
 └─➜
 ```
 
 Tras un comando lento que falla:
 
 ```
-▌usuario  ~/ruta  ⎇ rama  ⬢ 22.23  ✘ 1  ⏱ 48s  21:08
+▌usuario  ~/ruta  ⎇ rama  ✘ 1  ⏱ 48s  21:08
 └─➜
 ```
 
 - La etiqueta es tu usuario (`usuario@equipo` en sesiones SSH).
 - `✔`/`✘` indica si el último comando terminó bien; si falló, muestra su código de salida.
 - `⏱` muestra cuánto tardó el último comando si pasó de 3 s.
-- `⬢` muestra la versión de Node en carpetas con `package.json` (se consulta una vez por sesión y se guarda en caché).
 - La rama de git solo aparece dentro de un repositorio. Se lee de `.git/HEAD` sin ejecutar `git`, así el prompt es instantáneo también en Windows (soporta worktrees, submódulos y HEAD desacoplado).
 - En bash, cada comando se guarda al momento en el historial (`history -a`), compartido entre terminales.
 - Los colores son ANSI, así que se adaptan al esquema de color de la terminal.
@@ -46,7 +45,7 @@ Abre una terminal nueva. Se pueden ejecutar varias veces: si ya está instalado,
 
 ## Requisitos
 
-Una fuente con los símbolos `▌ ⎇ ⬢ ✔ ✘ ⏱ ➜ └─`, como **Cascadia Code** (viene con Windows Terminal) o cualquier Nerd Font.
+Una fuente con los símbolos `▌ ⎇ ✔ ✘ ⏱ ➜ └─`, como **Cascadia Code** (viene con Windows Terminal) o cualquier Nerd Font.
 
 ## Personalizar
 
@@ -55,7 +54,6 @@ Una fuente con los símbolos `▌ ⎇ ⬢ ✔ ✘ ⏱ ➜ └─`, como **Cascad
 | `NOX_PROMPT_NAME` | usuario | Texto de la etiqueta |
 | `NOX_PROMPT_TIME` | `1` | `0` oculta la hora |
 | `NOX_PROMPT_MIN_SECS` | `3` | Segundos mínimos para mostrar `⏱` |
-| `NOX_PROMPT_NODE` | `1` | `0` oculta la versión de Node |
 
 - bash: `export NOX_PROMPT_NAME=DEV` en `~/.bashrc`.
 - PowerShell: `$env:NOX_PROMPT_NAME = 'DEV'` en `$PROFILE`, antes del bloque de nox-prompt.
