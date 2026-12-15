@@ -14,7 +14,7 @@ Prompt editorial en dos líneas para bash (Git Bash, Linux, WSL) y PowerShell:
 ## Instalar
 
 ```bash
-git clone <url-de-tu-repo> nox-prompt
+git clone https://github.com/noxopio/nox-prompt nox-prompt
 cd nox-prompt
 
 # bash (Git Bash, Linux, WSL)
